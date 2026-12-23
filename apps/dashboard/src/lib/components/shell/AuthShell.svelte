@@ -10,12 +10,15 @@
 	import Mark from './Mark.svelte';
 
 	let { children }: { children: Snippet } = $props();
+	const LANDING_URL = ((import.meta.env.VITE_LANDING_URL as string | undefined) ?? '/').trim() || '/';
+	const DOCS_URL = 'https://docs.service-monitor.404human.dev/';
 </script>
 
 <div class="flex min-h-svh flex-col bg-sidebar">
 	<header class="flex h-14 items-center gap-3 px-4 sm:px-6">
 		<a
-			href="/"
+			href={LANDING_URL}
+			data-sveltekit-reload
 			class="flex items-center gap-2.5 rounded-md font-medium outline-none focus-visible:ring-[3px] focus-visible:ring-ring/40"
 		>
 			<Mark />
@@ -30,4 +33,8 @@
 			</div>
 		{/key}
 	</main>
+	<footer class="flex justify-center gap-5 px-4 pb-6 text-xs text-muted-foreground">
+		<a href={LANDING_URL} data-sveltekit-reload class="hover:text-foreground">Home</a>
+		<a href={DOCS_URL} target="_blank" rel="noopener noreferrer" class="hover:text-foreground">Docs</a>
+	</footer>
 </div>
